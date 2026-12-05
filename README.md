@@ -1,78 +1,92 @@
-# Photosynthetic and electro-agriculture bridge food security and grid evolution — model code
+# Photosynthetic and electro-agriculture bridge food security and grid evolution
 
-MATLAB code for the article *Photosynthetic and electro-agriculture bridge food security and grid evolution* (Liu, Sun, Chen, Sun, Yang & Chen). The model couples photosynthetic agriculture, electro-agriculture (CO₂ electrosynthesis of starch) and multi-level power grids in China and the United States from 2026 to 2050. The processed inputs and selected results are in the companion data package.
+This MATLAB model asks how much firm generating capacity a region can spare when maize processors take over starch production during a power shortage, and how much of a crop shortfall electricity-based starch synthesis can cover. It links annual decisions about planting, processing and CO₂-based starch production to hourly grid dispatch during winter spells of low wind and solar output and during summer heat and drought. The study follows 20 regions in China and 20 in the United States from 2026 to 2050.
 
-## Requirements
+| Study material | Contents | Version 1.0.0 |
+| --- | --- | --- |
+| Software | MATLAB model, scenario definitions, plotting routines and independent Python checks | [GitHub release](https://github.com/NEEPU-EnergySystems/electro-agriculture-grid/releases/tag/v1.0.0) · [Software DOI](https://doi.org/10.5281/zenodo.24854145) |
+| Companion dataset | Processed inputs, full-run MATLAB output, result tables and eight figure PNGs (122 MB ZIP) | [Dataset DOI](https://doi.org/10.5281/zenodo.24853536) |
 
-- MATLAB R2022b or later with the Optimization Toolbox (`linprog`).
-- Parallel Computing Toolbox (optional; the code runs serially without it).
-- Python 3 with NumPy and SciPy (optional, for the checks in `checks/`).
+## View or redraw the figures
 
-## Quick start
+**To view the article figures**, open `results/figs/` in the extracted dataset. It contains Figures 2–6 and Supplementary Figures 1–3 as PNGs. The CSV tables in `results/` can also be read directly, without MATLAB.
 
-1. Unpack the companion data package. Copy the contents of its `data/` directory into this repository’s existing `data/` directory, preserving subdirectories. From the repository root, check that `data/regions.csv` and `data/geo/` exist. Create `results/` if needed and copy the package’s `results/event_durations.csv` to `results/event_durations.csv` in this repository. Figures 2 and 3 read that file.
-2. To redraw the article figures from the archived run, copy the dataset’s `results/results_all.mat` into the repository’s `results/` directory alongside `event_durations.csv`. Open MATLAB in the repository root and run `replot`. The dataset’s `results/figs/` directory also contains eight PNGs for direct viewing.
-3. To run a new simulation, run `main` from the repository root. The script runs steps 1–20. With `C.runMode = 'full'` in `config/ap_config.m`, a full run takes about 3–4 h on 8 cores. Completed steps are stored as checkpoints in `results/`, and the run writes its own `results/results_all.mat`.
-4. After a simulation, run `ap_base_year('data','results')` to compare the first simulated year with the 2024 statistics (Supplementary Table 10).
+**To redraw them**, extract the software and dataset in separate directories. Use the software directory containing `main.m` as the MATLAB current folder. Copy the following three items from the dataset, keeping their paths relative to the software root. Create `results/` there if needed.
 
-## Workflow of `main.m`
+| Copy from the dataset | What the plotting code reads |
+| --- | --- |
+| `data/geo/` | Regional boundaries and terrain for the maps |
+| `results/results_all.mat` | The saved model run, including regional trajectories, ensemble members and sample-level predictions |
+| `results/event_durations.csv` | Observed low-wind, low-solar spell lengths for Figures 2 and 3 |
 
-| Step | Content |
-|---|---|
-| 1–3 | Configuration, regional data and parameters. Planting responses are fitted when `data/agri_panel.mat` is present |
-| 4 | Historical back-test of planting behaviour (2010–2024), when `data/hist.mat` is present |
-| 5 | Cost decomposition of electro-agriculture |
-| 6–8 | Core pathways S00–S37 with the exact grid model and cross-regional coordination; summary of indicators |
-| 9 | Weather ensemble (ten weather sequences per core pathway) |
-| 10 | Four supply–demand states; event duration, stock and load-range test |
-| 11 | Share–speed scan of transfer pathways; grid impact at node, provincial/state and national level |
-| 12 | Summary checks of the main findings |
-| 13–15 | Training samples, dual-constrained world model and value-function planning |
-| 16 | Planning schemes S0–S6 |
-| 17 | In full mode, the world model evaluates a fixed-seed sample of 400 of the 20,736 factor combinations. The exact model checks six of the sampled combinations |
-| 18 | Global sensitivity analysis |
-| 19–20 | Figures and saving of all results |
+Run the following command in MATLAB.
 
-The authors confirm that the article run used the parameter library’s default planting responses in STEP 3 and skipped the historical back-test in STEP 4. The two optional input files were unused in that run. Supplementary Table 10 compares the first simulated year of S00 with 2024 statistics. After a run, use `ap_base_year('data','results')` to reproduce that comparison.
+```matlab
+replot
+```
 
-## Repository structure
+The figures are written to `results/figs/` as 600 dpi PNGs, PDFs and editable MATLAB FIG files. For example, Figure 3 produces `Fig3_duration_threshold.png`. Compare it with the same file in the extracted dataset. The plotting entry point uses the saved simulation and initialises the solver options through Optimization Toolbox. [Plotting entry point](replot.m) · [Figure routines](plot/ap_plot_all.m)
 
-| Folder | Content |
-|---|---|
-| `config/` | Global settings |
-| `params/` | Parameter library with sources, and scenario adjustments |
-| `io/` | Reading of input data; construction of event profiles and yield anomalies from hourly and panel data |
-| `model/` | Grid linear programme, electro-agriculture process and cost, maize and starch markets, processing plants, institutions, water balance, cross-regional coordination |
-| `sim/` | Pathway definitions and year-by-year co-evolution |
-| `learn/` | Dual-constrained world model, sampling and training |
-| `plan/` | Value-function learning and cross-entropy planning |
-| `exp/` | Weather ensemble, duration test, four states, share–speed scan, planning schemes, factorial scan, sensitivity, back-test |
-| `analysis/` | Summary of indicators and findings |
-| `plot/` | Figures of the article and Supplementary Information |
-| `util/` | Parallel execution and checkpoints |
-| `checks/` | Independent Python checks of the grid LP and its duals, market clearing, coordination, gradients and critical duration |
-| `data/` | Destination for the contents of the companion package’s `data/` directory |
+## Run the model
 
-`io/ap_read_real_data.m` reads `crops.csv` using the source region names and four crop labels in model-column order (玉米, 大豆, 小麦, 经济作物). For Figures 2 and 3, `plot/ap_region_indices.m` maps the result tables’ region labels to the same region order as `regions.csv`. It accepts names from the `name` and `name_en` columns and the archived “consumption zone” labels for the four demand regions.
+The project specifies MATLAB R2022b as its minimum release. The archived run used R2024a. Optimization Toolbox supplies `linprog` for the grid and market models. With Parallel Computing Toolbox, the default configuration requests eight process workers. A serial run is also supported.
 
-## Outputs
+1. In a fresh copy of the software, copy the **contents** of the dataset’s `data/` directory into the software’s `data/` directory. Check that `data/regions.csv` is present. Create `results/` at the software root and copy the dataset’s `results/event_durations.csv` there for the final plotting step. [Input files and placement](data/README.md)
+2. Choose `C.runMode` in `config/ap_config.m`. Use a separate working copy for each mode or set of inputs. Both modes write to `results/`, and some stages reuse checkpoints already present there. [Run configuration](config/ap_config.m)
+3. From the software root, run `main` in MATLAB. It writes annual pathway tables, experiment summaries and figures, then saves the complete run as `results/results_all.mat`. The run log in `results/` records the mode and elapsed time. [Simulation entry point](main.m)
 
-`main` writes to `results/`: annual indicators of each pathway (`series_Sxx.csv`), the duration test (`duration.csv`), weather ensemble, share–speed scan, planning schemes, factorial scan, sensitivity analysis, summary checks (`findings7.csv`), figures in `results/figs/` and all results in `results/results_all.mat`. Pathway identifiers follow Supplementary Table 6 of the article and planning schemes Supplementary Table 8.
+| Configuration | Simulated years | Core pathways | Weather sequences per pathway | Factor combinations sampled / checked with the exact model |
+| --- | --- | ---: | ---: | ---: |
+| `quick` · reduced run | 2026–2044 | 14 | 2 | 12 / 1 |
+| `full` · article configuration (default) | 2026–2050 | 38 | 10 | 400 / 6 |
 
-## Data
+The configuration gives approximate eight-core runtimes of 20–30 minutes for `quick` and 3–4 hours for `full`. These are the authors’ estimates. Timing depends on hardware and which stages reuse checkpoints. The full run draws its 400 cases from 20,736 possible combinations. Its weather sequences draw on 20 weather years (2004–2023).
 
-The companion dataset, *Input and result data for “Photosynthetic and electro-agriculture bridge food security and grid evolution”* (v1.0.0), provides regional inputs, hourly event profiles, yield anomalies, map boundaries, elevation, the full-run MAT file, result tables and figure PNGs. Its README lists the files and the figures or tables they support. [Dataset DOI 10.5281/zenodo.24853536](https://doi.org/10.5281/zenodo.24853536)
+## Locate a result
 
-## Licence
+The filenames below are relative to `results/` in the companion dataset. Its README includes a column dictionary with units and a more detailed index of figures and tables.
 
-MIT licence (see `LICENSE`).
+| Article item | Where to look |
+| --- | --- |
+| Figures 2–3 · siting and event duration | `event_durations.csv` gives observed spell lengths. `duration.csv` gives simulated responses by event length, region and operating assumptions. [Figure 2 code](plot/ap_plot_terrain.m) · [Figure 3 code](plot/ap_plot_duration.m) |
+| Figures 4–6 · weather, processing history and grid impacts | `series_S00.csv` through `series_S37.csv` give annual national indicators. `weather_ensemble.csv` summarises weather variation. Regional trajectories used in the maps are in `results_all.mat`. |
+| Supplementary Figures 1a and 2a · model predictions and sensitivity | In `results_all.mat`, `WMrep(1).dual.Ftrue` and `WMrep(1).dual.Fpred` contain 225 paired capacity estimates. `GSA.X` and `GSA.out` hold the inputs and outputs for 300 sensitivity samples. |
+| Supplementary Tables 6 and 8 · pathways and planning | `scenarios.csv` indexes the 38 pathways, with S00 as the reference without electro-agriculture. `ablation.csv` compares seven planning schemes, S0–S6. [Scenario definitions](sim/ap_scenarios.m) · [Planning comparison](exp/ap_exp_ablation.m) |
+| Supplementary Table 10 · base-year consistency | `base_year.csv` compares S00 maize area and price in 2026 with 2024 statistics. The reference for the starch supply-to-demand ratio is 1. |
+
+To recalculate Supplementary Table 10 independently, prepare the regional, crop and price CSVs as above and copy the archived `series_S00.csv` into the software’s `results/` directory, or use the one produced by `main`. Run the following from the software root.
+
+```matlab
+addpath('analysis')
+T = ap_base_year('data','results');
+```
+
+This writes `results/base_year.csv`. As a check against the archive, the maize-area deviations round to **+0.45% for China and −0.62% for the United States**. The article run used the parameter library’s default planting responses and skipped the optional historical back-test. [Base-year calculation](analysis/ap_base_year.m)
+
+## Model components and numerical checks
+
+| Component | Implementation |
+| --- | --- |
+| Inputs and assumptions | [Regional data readers](io/) · [Parameter library](params/) · [Global configuration](config/ap_config.m) |
+| Yearly decisions and grid adequacy | [Pathway simulation](sim/ap_run_trajectory.m) · [Maize and starch markets](model/) · [Hourly grid programme](model/ap_grid_lp.m) · [Regional firm-capacity calculation](model/ap_guarantee.m) |
+| Learning and planning | [Grid surrogate and training samples](learn/) · [Value-function learning and policy search](plan/) · [Experiments](exp/) |
+| Indicators and figures | [Analysis routines](analysis/) · [Plotting routines](plot/) |
+
+Five Python scripts exercise individual calculations on small, self-contained examples. They cover grid dispatch and its duals, market clearing, cross-regional coordination, the event-duration threshold and the gradient of the surrogate model’s training loss. With Python 3 and NumPy installed, run the gradient example from the software root. The other four checks also require SciPy. [Numerical checks](checks/)
+
+```sh
+python3 checks/mlp_grad_check.py
+```
+
+The script prints the maximum relative difference between analytical and finite-difference gradients for its fixed example (approximately `5.6e-8`).
+
+## Citation and licences
+
+Cite the article for the scientific findings. To identify the material used in an analysis, cite the relevant versioned record by Yuqian Liu, Guojian Sun, Bairu Chen, Peng Sun, Mao Yang and Zhe Chen.
+
+- **Software.** *Model code for “Photosynthetic and electro-agriculture bridge food security and grid evolution”*, v1.0.0. MIT licence. [Software DOI](https://doi.org/10.5281/zenodo.24854145) · [Citation metadata](CITATION.cff) · [Licence](LICENSE)
+- **Data.** *Input and result data for “Photosynthetic and electro-agriculture bridge food security and grid evolution”*, v1.0.0. CC BY 4.0. See the dataset README for attribution and terms for third-party sources. [Dataset DOI](https://doi.org/10.5281/zenodo.24853536)
 
 ## Acknowledgements
 
 This work was supported by the National Key R&D Program of China (2022YFB2403000), the Smart Grid National Science and Technology Major Project (2030) (2025ZD0805500), the Natural Science Foundation of Jilin Province (YDZJ202601ZYTS201), the Postdoctoral Fund of POWERCHINA Guiyang Engineering Corporation Limited (YJBSXM260002) and the Guizhou Provincial Department of Science and Technology (Qiankehe Zhongda [2026]019 and BSH[2023]001).
-
-## Citation
-
-Cite the article for the scientific results. For use of the model or analysis scripts, cite Liu, Y., Sun, G., Chen, B., Sun, P., Yang, M. & Chen, Z., *Model code for “Photosynthetic and electro-agriculture bridge food security and grid evolution”*, v1.0.0, Zenodo. [Software DOI 10.5281/zenodo.24854145](https://doi.org/10.5281/zenodo.24854145)
-
-For use of the processed inputs or archived results, also cite the companion dataset using its own citation file. [Software citation metadata](CITATION.cff) · [GitHub repository](https://github.com/NEEPU-EnergySystems/electro-agriculture-grid)
