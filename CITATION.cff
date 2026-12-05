@@ -3,6 +3,7 @@ message: "Please cite this software version and the accompanying article when us
 type: software
 title: 'Model code for "Photosynthetic and electro-agriculture bridge food security and grid evolution"'
 version: 1.0.0
+doi: "10.5281/zenodo.24854145"
 license: MIT
 authors:
   - family-names: Liu

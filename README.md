@@ -61,7 +61,7 @@ The authors confirm that the article run used the parameter library’s default 
 
 ## Data
 
-The companion dataset, *Input and result data for “Photosynthetic and electro-agriculture bridge food security and grid evolution”* (v1.0.0), provides regional inputs, hourly event profiles, yield anomalies, map boundaries, elevation, the full-run MAT file, result tables and figure PNGs. Its README lists the files and the figures or tables they support. The software DOI is pending. [Dataset DOI 10.5281/zenodo.24853536](https://doi.org/10.5281/zenodo.24853536)
+The companion dataset, *Input and result data for “Photosynthetic and electro-agriculture bridge food security and grid evolution”* (v1.0.0), provides regional inputs, hourly event profiles, yield anomalies, map boundaries, elevation, the full-run MAT file, result tables and figure PNGs. Its README lists the files and the figures or tables they support. [Dataset DOI 10.5281/zenodo.24853536](https://doi.org/10.5281/zenodo.24853536)
 
 ## Licence
 
@@ -73,4 +73,6 @@ This work was supported by the National Key R&D Program of China (2022YFB2403000
 
 ## Citation
 
-Cite the article for the scientific results. For use of the model or analysis scripts, cite Liu, Y., Sun, G., Chen, B., Sun, P., Yang, M. & Chen, Z., *Model code for “Photosynthetic and electro-agriculture bridge food security and grid evolution”*, v1.0.0. For use of the processed inputs or archived results, also cite the companion dataset using its own citation file. [Software citation metadata](CITATION.cff) · [GitHub repository](https://github.com/NEEPU-EnergySystems/electro-agriculture-grid)
+Cite the article for the scientific results. For use of the model or analysis scripts, cite Liu, Y., Sun, G., Chen, B., Sun, P., Yang, M. & Chen, Z., *Model code for “Photosynthetic and electro-agriculture bridge food security and grid evolution”*, v1.0.0, Zenodo. [Software DOI 10.5281/zenodo.24854145](https://doi.org/10.5281/zenodo.24854145)
+
+For use of the processed inputs or archived results, also cite the companion dataset using its own citation file. [Software citation metadata](CITATION.cff) · [GitHub repository](https://github.com/NEEPU-EnergySystems/electro-agriculture-grid)
