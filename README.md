@@ -1,6 +1,6 @@
 # Photosynthetic and electro-agriculture bridge food security and grid evolution
 
-This MATLAB model asks how much firm generating capacity a region can spare when maize processors take over starch production during a power shortage, and how much of a crop shortfall electricity-based starch synthesis can cover. It links annual decisions about planting, processing and CO₂-based starch production to hourly grid dispatch during winter spells of low wind and solar output and during summer heat and drought. The study follows 20 regions in China and 20 in the United States from 2026 to 2050.
+This MATLAB model asks how much firm generating capacity a region can spare when maize processors take over starch production during a power shortage, and how much of a crop shortfall electricity-based starch synthesis can cover. It links annual decisions about planting, processing and CO₂-based starch production to hourly grid dispatch during winter spells of low wind and solar output and during summer heat and drought. The study follows 20 regions in China and 20 in the United States from 2026 to 2050 (Liu, Sun, Chen, Sun, Yang, Teng & Chen).
 
 | Study material | Contents | Version 1.0.0 |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ The script prints the maximum relative difference between analytical and finite-
 
 ## Citation and licences
 
-Cite the article for the scientific findings. To identify the material used in an analysis, cite the relevant versioned record by Yuqian Liu, Guojian Sun, Bairu Chen, Peng Sun, Mao Yang and Zhe Chen.
+Cite the article for the scientific findings. To identify the material used in an analysis, cite the relevant versioned record by Yuqian Liu, Guojian Sun, Bairu Chen, Peng Sun, Mao Yang, Yun Teng and Zhe Chen.
 
 - **Software.** *Model code for “Photosynthetic and electro-agriculture bridge food security and grid evolution”*, v1.0.0. MIT licence. [Software DOI](https://doi.org/10.5281/zenodo.24854145) · [Citation metadata](CITATION.cff) · [Licence](LICENSE)
 - **Data.** *Input and result data for “Photosynthetic and electro-agriculture bridge food security and grid evolution”*, v1.0.0. CC BY 4.0. See the dataset README for attribution and terms for third-party sources. [Dataset DOI](https://doi.org/10.5281/zenodo.24853536)
