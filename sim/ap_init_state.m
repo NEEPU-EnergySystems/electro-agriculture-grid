@@ -1,0 +1,60 @@
+function S = ap_init_state(C, D, P)
+%AP_INIT_STATE Initial state (2026)
+R = D.R;  cn = D.country;
+nQ = P.art.buildLag + P.risk.delayMax;
+S.area       = D.area0;
+S.areaPrev   = D.area0;
+S.cropland   = D.cropland;
+S.prodW      = D.prodW;
+S.procActive = D.procCap0;
+S.procIdle   = zeros(R,1);
+S.procDism   = zeros(R,1);
+S.procPeak   = D.procCap0;
+S.procQueue  = zeros(R, P.proc.rebuildLag);
+S.lossCnt    = zeros(R,1);
+S.gainCnt    = zeros(R,1);
+S.Ks         = zeros(R,1);
+S.artQueue   = zeros(R, nQ);
+S.reQW       = zeros(R, nQ);
+S.reQS       = zeros(R, nQ);
+S.artIdleCnt = zeros(R,1);
+S.artStrand  = zeros(R,1);
+S.artAvail   = ones(R,1);
+S.Kw         = D.grid.wind;
+S.Ksol       = D.grid.solar;
+S.storMW     = D.grid.storMW;
+S.storMWh    = D.grid.storMWh;
+S.firm       = D.grid.firm;
+S.firmCalib  = zeros(D.R,1);
+S.firmQueue  = zeros(R, P.grid.firmLag);
+S.cum        = P.art.cum0;
+S.capCharge  = zeros(R,1);
+S.qaLag      = D.procCap0.*D.procUtil0*P.proc.yS;
+S.qsLag      = zeros(R,1);
+S.utilLag    = zeros(R,1);
+p0 = [D.price0.corn(cn)', D.price0.soy(cn)', D.price0.wheat(cn)', D.price0.cashRev(cn)'];
+S.pCropLag   = reshape(p0, R, 4);
+S.pCropLR    = S.pCropLag;
+rev0 = S.pCropLag.*D.yield0 - D.cost0;
+S.revMean    = rev0;
+S.revVar     = (0.12*abs(S.pCropLag.*D.yield0)).^2;
+S.farmStock  = zeros(R,1);
+S.rsv        = P.pol.rsv0*sum(D.area0(cn==1,1).*D.yield0(cn==1,1));
+S.pol.subMult  = [1 1];
+S.pol.shareAdj = [1 1];
+S.pol.floorMult = [1 1];
+S.income0    = zeros(1,2);
+for c = 1:2
+    ic = cn == c;
+    S.income0(c) = sum(sum(D.area0(ic,:).*rev0(ic,:)));
+end
+S.lastDF     = zeros(R,1);
+S.lastCme    = zeros(R,1);
+S.lastPeak   = D.grid.peak;
+S.lastF      = 0.95*D.grid.firm;
+S.Fprev      = 0.95*D.grid.firm;
+S.bindEv     = ones(R,1);
+S.foodSelfLag = [1 1];
+S.subsidyLag = [0 0];
+S.elecIdx    = ones(R,1);
+end

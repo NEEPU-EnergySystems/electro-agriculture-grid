@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "Please cite this software version and the accompanying article when using the model code."
+type: software
+title: 'Model code for "Photosynthetic and electro-agriculture bridge food security and grid evolution"'
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: Liu
+    given-names: Yuqian
+    affiliation: "Northeast Electric Power University"
+  - family-names: Sun
+    given-names: Guojian
+    affiliation: "Jiangxi University of Finance and Economics"
+  - family-names: Chen
+    given-names: Bairu
+    affiliation: "POWERCHINA Guiyang Engineering Corporation Limited; Ocean College, Zhejiang University"
+  - family-names: Sun
+    given-names: Peng
+    affiliation: "Northeast Electric Power University"
+  - family-names: Yang
+    given-names: Mao
+    affiliation: "Northeast Electric Power University"
+  - family-names: Chen
+    given-names: Zhe
+    affiliation: "Aalborg University"
+repository-code: "https://github.com/NEEPU-EnergySystems/electro-agriculture-grid"
+keywords:
+  - electro-agriculture
+  - CO2 electrosynthesis
+  - food security
+  - power system planning
+  - world model

@@ -1,0 +1,52 @@
+{
+  "title": "Model code for \"Photosynthetic and electro-agriculture bridge food security and grid evolution\"",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "description": "<p>MATLAB model code for the article <em>Photosynthetic and electro-agriculture bridge food security and grid evolution</em>.</p>\n<p>The model couples photosynthetic agriculture, electro-agriculture (CO<sub>2</sub> electrosynthesis of starch) and multi-level power grids across 40 regions of China and the United States from 2026 to 2050. Each year it updates planting decisions of heterogeneous farm operators, maize and starch markets with state reserves and trade, the idling and rebuilding of agricultural processing, the siting and operation of electro-agriculture parks, and the firm capacity that each regional grid requires under long low wind–solar spells and summer heat and drought. Regional grids are represented by hourly linear programmes whose duals price shared processing, rail and transmission capacity, and regions are linked by cross-regional coordination. A regional world model trained with dual-consistency constraints supports planning by value-function learning and cross-entropy search.</p>\n<p>The workflow in <code>main.m</code> (steps 1–20) covers core transfer pathways, a ten-member weather ensemble, the event duration and stock test, a share–speed scan with grid impact at prefectural, provincial or state, and national level, comparison of planning schemes, a sample of 400 of the 20,736 factorial combinations in the default full run, global sensitivity analysis and plotting routines for the article and Supplementary Information. Independent Python scripts check the grid linear programme, market clearing, coordination, gradients and critical duration.</p>\n<p>Requirements: MATLAB R2022b or later with the Optimization Toolbox; the Parallel Computing Toolbox is optional. Processed inputs and result tables are distributed in the companion data package.</p>\n<p>This work was supported by the National Key R&D Program of China (2022YFB2403000), the Smart Grid National Science and Technology Major Project (2030) (2025ZD0805500), the Natural Science Foundation of Jilin Province (YDZJ202601ZYTS201), the Postdoctoral Fund of POWERCHINA Guiyang Engineering Corporation Limited (YJBSXM260002) and the Guizhou Provincial Department of Science and Technology (Qiankehe Zhongda [2026]019 and BSH[2023]001).</p>",
+  "creators": [
+    {
+      "name": "Liu, Yuqian",
+      "affiliation": "Northeast Electric Power University"
+    },
+    {
+      "name": "Sun, Guojian",
+      "affiliation": "Jiangxi University of Finance and Economics"
+    },
+    {
+      "name": "Chen, Bairu",
+      "affiliation": "POWERCHINA Guiyang Engineering Corporation Limited; Ocean College, Zhejiang University"
+    },
+    {
+      "name": "Sun, Peng",
+      "affiliation": "Northeast Electric Power University"
+    },
+    {
+      "name": "Yang, Mao",
+      "affiliation": "Northeast Electric Power University"
+    },
+    {
+      "name": "Chen, Zhe",
+      "affiliation": "Aalborg University"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24853536",
+      "relation": "isSupplementedBy",
+      "scheme": "doi"
+    }
+  ],
+  "keywords": [
+    "electro-agriculture",
+    "CO2 electrosynthesis",
+    "food security",
+    "power system planning",
+    "firm capacity",
+    "long-duration events",
+    "world model",
+    "China",
+    "United States"
+  ]
+}
