@@ -4,7 +4,7 @@ This MATLAB model asks how much firm generating capacity a region can spare when
 
 | Study material | Contents | Release and archive |
 | --- | --- | --- |
-| Software | MATLAB model, scenario definitions, plotting routines and independent Python checks | [Software v1.0.1](https://github.com/NEEPU-EnergySystems/electro-agriculture-grid/releases/tag/v1.0.1) · [All software versions on Zenodo](https://doi.org/10.5281/zenodo.24854144) |
+| Software | MATLAB model, scenario definitions, plotting routines and independent Python checks | [GitHub release](https://github.com/NEEPU-EnergySystems/electro-agriculture-grid/releases/tag/v1.0.1) · [Software v1.0.1 DOI](https://doi.org/10.5281/zenodo.24887152) |
 | Companion dataset | Processed inputs, full-run MATLAB output, result tables and eight figure PNGs (122 MB ZIP) | [Dataset v1.0.0](https://doi.org/10.5281/zenodo.24853536) |
 
 ## View or redraw the figures
@@ -84,7 +84,7 @@ The script prints the maximum relative difference between analytical and finite-
 
 Cite the article for the scientific findings. To identify the material used in an analysis, cite the relevant versioned record by Yuqian Liu, Guojian Sun, Bairu Chen, Peng Sun, Mao Yang, Yun Teng and Zhe Chen.
 
-- **Software.** *Model code for “Photosynthetic and electro-agriculture bridge food security and grid evolution”*, v1.0.1. MIT licence. [Versioned GitHub release](https://github.com/NEEPU-EnergySystems/electro-agriculture-grid/releases/tag/v1.0.1) · [All software versions on Zenodo](https://doi.org/10.5281/zenodo.24854144) · [Citation metadata](CITATION.cff) · [Licence](LICENSE)
+- **Software.** *Model code for “Photosynthetic and electro-agriculture bridge food security and grid evolution”*, v1.0.1. MIT licence. [Software v1.0.1 DOI](https://doi.org/10.5281/zenodo.24887152) · [All software versions on Zenodo](https://doi.org/10.5281/zenodo.24854144) · [Citation metadata](CITATION.cff) · [Licence](LICENSE)
 - **Data.** *Input and result data for “Photosynthetic and electro-agriculture bridge food security and grid evolution”*, v1.0.0. CC BY 4.0. See the dataset README for attribution and terms for third-party sources. [Dataset DOI](https://doi.org/10.5281/zenodo.24853536)
 
 ## Acknowledgements
