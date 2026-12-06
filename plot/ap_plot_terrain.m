@@ -36,9 +36,8 @@ fE = fullfile(C.outDir, 'event_durations.csv');
 if exist(fE, 'file')
     E = readtable(fE, 'TextType', 'string');
     E = E(abs(E.threshold - 0.5) < 1e-9, :);
-    eventIndex = ap_region_indices(D, E.region);
     for r = 1:D.R
-        k = find(eventIndex == r, 1);
+        k = find(E.region == string(D.name{r}) | E.region == string(D.nameEn{r}), 1);
         if ~isempty(k); evD(r) = E.maxDurMedian(k); end
     end
 else
@@ -194,7 +193,7 @@ catch err
 end
 try
 axK = axes(f, 'Position', [0.02 0.06 0.22 0.11], 'Visible', 'off');  hold(axK, 'on');
-mk = {'h', cTeal, 'Electro-synthesis'; 'o', cOrg, 'Agri. processing'; '^', cNavy, 'Firm capacity'; 's', cGrey, 'Prefecture grid'};
+mk = {'h', cTeal, 'Electro-agriculture'; 'o', cOrg, 'Agri. processing'; '^', cNavy, 'Firm capacity'; 's', cGrey, 'Prefecture grid'};
 for i = 1:4
     plot(axK, 0.05, 1 - 0.25*i, mk{i,1}, 'MarkerSize', 8, 'MarkerFaceColor', mk{i,2}, 'MarkerEdgeColor', 'w', 'LineWidth', 0.5);
     text(axK, 0.13, 1 - 0.25*i, mk{i,3}, 'FontName', st.font, 'FontWeight', 'bold', 'FontSize', 11, 'VerticalAlignment', 'middle');

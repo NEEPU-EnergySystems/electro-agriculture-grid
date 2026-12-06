@@ -1,11 +1,11 @@
 # Photosynthetic and electro-agriculture bridge food security and grid evolution
 
-This MATLAB model asks how much firm generating capacity a region can spare when maize processors take over starch production during a power shortage, and how much of a crop shortfall electricity-based starch synthesis can cover. It links annual decisions about planting, processing and CO₂-based starch production to hourly grid dispatch during winter spells of low wind and solar output and during summer heat and drought. The study follows 20 regions in China and 20 in the United States from 2026 to 2050 (Liu, Sun, Sun, Yang, Teng & Chen).
+This MATLAB model asks how much firm generating capacity a region can spare when maize processors take over starch production during a power shortage, and how much of a crop shortfall electricity-based starch synthesis can cover. It links annual decisions about planting, processing and CO₂-based starch production to hourly grid dispatch during winter spells of low wind and solar output and during summer heat and drought. The study follows 20 regions in China and 20 in the United States from 2026 to 2050 (Liu, Sun, Chen, Sun, Yang, Teng & Chen).
 
-| Study material | Contents | Version 1.0.0 |
+| Study material | Contents | Release and archive |
 | --- | --- | --- |
-| Software | MATLAB model, scenario definitions, plotting routines and independent Python checks | [GitHub release](https://github.com/NEEPU-EnergySystems/electro-agriculture-grid/releases/tag/v1.0.0) · [Software DOI](https://doi.org/10.5281/zenodo.24854145) |
-| Companion dataset | Processed inputs, full-run MATLAB output, result tables and eight figure PNGs (122 MB ZIP) | [Dataset DOI](https://doi.org/10.5281/zenodo.24853536) |
+| Software | MATLAB model, scenario definitions, plotting routines and independent Python checks | [Software v1.0.1](https://github.com/NEEPU-EnergySystems/electro-agriculture-grid/releases/tag/v1.0.1) · [All software versions on Zenodo](https://doi.org/10.5281/zenodo.24854144) |
+| Companion dataset | Processed inputs, full-run MATLAB output, result tables and eight figure PNGs (122 MB ZIP) | [Dataset v1.0.0](https://doi.org/10.5281/zenodo.24853536) |
 
 ## View or redraw the figures
 
@@ -25,7 +25,7 @@ Run the following command in MATLAB.
 replot
 ```
 
-The figures are written to `results/figs/` as 600 dpi PNGs, PDFs and editable MATLAB FIG files. For example, Figure 3 produces `Fig3_duration_threshold.png`. Compare it with the same file in the extracted dataset. The plotting entry point uses the saved simulation and initialises the solver options through Optimization Toolbox. [Plotting entry point](replot.m) · [Figure routines](plot/ap_plot_all.m)
+The figures are written to `results/figs/` as 600 dpi PNGs, PDFs and editable MATLAB FIG files. For example, Figure 3 produces `Fig3_duration_threshold.png`. The v1.0.0 dataset contains the original article PNGs. Software v1.0.1 redraws the same saved run with updated figure layouts, labels and export margins. The plotting entry point uses the saved simulation and initialises the solver options through Optimization Toolbox. [Plotting entry point](replot.m) · [Figure routines](plot/ap_plot_all.m)
 
 ## Run the model
 
@@ -82,9 +82,9 @@ The script prints the maximum relative difference between analytical and finite-
 
 ## Citation and licences
 
-Cite the article for the scientific findings. To identify the material used in an analysis, cite the relevant versioned record by Yuqian Liu, Guojian Sun, Peng Sun, Mao Yang, Yun Teng and Zhe Chen.
+Cite the article for the scientific findings. To identify the material used in an analysis, cite the relevant versioned record by Yuqian Liu, Guojian Sun, Bairu Chen, Peng Sun, Mao Yang, Yun Teng and Zhe Chen.
 
-- **Software.** *Model code for “Photosynthetic and electro-agriculture bridge food security and grid evolution”*, v1.0.0. MIT licence. [Software DOI](https://doi.org/10.5281/zenodo.24854145) · [Citation metadata](CITATION.cff) · [Licence](LICENSE)
+- **Software.** *Model code for “Photosynthetic and electro-agriculture bridge food security and grid evolution”*, v1.0.1. MIT licence. [Versioned GitHub release](https://github.com/NEEPU-EnergySystems/electro-agriculture-grid/releases/tag/v1.0.1) · [All software versions on Zenodo](https://doi.org/10.5281/zenodo.24854144) · [Citation metadata](CITATION.cff) · [Licence](LICENSE)
 - **Data.** *Input and result data for “Photosynthetic and electro-agriculture bridge food security and grid evolution”*, v1.0.0. CC BY 4.0. See the dataset README for attribution and terms for third-party sources. [Dataset DOI](https://doi.org/10.5281/zenodo.24853536)
 
 ## Acknowledgements

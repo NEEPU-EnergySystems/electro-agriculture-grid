@@ -52,7 +52,7 @@ if isfield(o, 'bubble')
         plot(ax, x0 + smax + rad*cos(t), y0 + rad*sin(t), '-', 'Color', st.ink, 'LineWidth', 0.6);
         text(ax, x0 + 2*smax + 100, y0, o.bubbleLab{q}, 'FontName', st.font, 'FontWeight', 'bold', ...
              'FontSize', st.fsS, 'Color', st.ink, 'VerticalAlignment', 'middle');
-        x0 = x0 + 2*smax + 100 + 150*numel(regexprep(o.bubbleLab{q}, '[\^{}]', '')) + 250;
+        x0 = x0 + 2*smax + 100 + 120*numel(regexprep(o.bubbleLab{q}, '[\^{}]', '')) + 200;
     end
 end
 if isfield(o, 'label') && o.label
@@ -69,8 +69,8 @@ text(ax, mean([min(xC) max(xC)]), G.bbox(4) + 150, 'China', 'FontName', st.font,
      'FontWeight', 'bold', 'Color', st.ink, 'HorizontalAlignment', 'center');
 x0 = max(G.cent(D.country == 2, 1)) + 300;  y0 = G.bbox(3) + 80;
 plot(ax, [x0 x0 + 1000], [y0 y0], '-', 'Color', st.ink, 'LineWidth', 1.0);
-text(ax, x0 + 500, y0 + 110, '1,000 km', 'FontName', st.font, 'FontSize', st.fsS, 'Color', st.ink, ...
-     'HorizontalAlignment', 'center');
+text(ax, x0 + 500, y0 + 70, '1,000 km', 'FontName', st.font, 'FontSize', st.fsS, 'Color', st.ink, ...
+     'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom');      % label above the bar
 hasInset = isfield(G, 'inset') && ~isempty(G.inset.win);
 xr = G.bbox(1:2) + [-60 60];
 cbRoom = ap_room(o);
@@ -83,12 +83,14 @@ if ~isfield(o, 'noCb') || ~o.noCb
     p0 = ax.Position;  cb = colorbar(ax, 'southoutside');  ax.Position = p0;
     b = ap_drawn_box(ax, xr, yl);
     fg = ancestor(ax, 'figure');  fu = fg.Units;  fg.Units = 'centimeters';  hb = 0.22/fg.Position(4);  fg.Units = fu;
-    cb.Position = [b(1) + 0.42*b(3), b(2) + (0.72*cbRoom/diff(yl))*b(4), 0.28*b(3), hb];
+    xc = 0.42;  if isfield(o, 'bubble'); xc = 0.60; end                % shift colorbar right of the bubble key
+    cb.Position = [b(1) + xc*b(3), b(2) + (0.72*cbRoom/diff(yl))*b(4), 0.28*b(3), hb];
     cb.FontName = st.font;  cb.FontSize = st.fsS;  cb.TickDirection = 'out';  cb.Box = 'off';
     cb.Color = st.ink;  cb.LineWidth = 0.4;
     if isfield(o, 'cbLabel'); cb.Label.String = o.cbLabel; cb.Label.FontSize = st.fsS; cb.Label.FontWeight = 'bold'; end
     if isfield(o, 'cbTicks'); cb.Ticks = o.cbTicks; end
     if isfield(o, 'cbTickLabels'); cb.TickLabels = o.cbTickLabels; end
+    try cb.Ruler.TickLabelRotation = 0; catch; end                    % horizontal tick labels
 end
 end
 

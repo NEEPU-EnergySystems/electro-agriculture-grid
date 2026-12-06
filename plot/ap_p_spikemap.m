@@ -45,10 +45,19 @@ for r = 1:G.R
     plot(ax, x, y, 'o', 'MarkerSize', 2.5, 'MarkerFaceColor', [0.13 0.13 0.13], 'MarkerEdgeColor', 'none');
 end
 [~, top] = sort(max(v1, v2), 'descend');  top = top(max(v1(top), v2(top)) > 0);  top = top(1:min(6, numel(top)));
+bx = zeros(0, 4);                                   % extents of placed labels; a new label that overlaps moves down
 for r = top(:)'
     cr = top(D.country(top) == D.country(r));  [~, w] = min(C(cr,1));
     yt = C(r,2) + Hs*max(v1(r), v2(r));
-    if cr(w) == r && numel(cr) > 1
+    lf = cr(w) == r && numel(cr) > 1;  wd = 150*numel(D.nameEn{r});
+    if lf; xb = C(r,1) - 90 - [wd 0]; else; xb = C(r,1) + 90 + [0 wd]; end
+    for it = 1:8
+        hit = bx(:,1) < xb(2) & bx(:,2) > xb(1) & bx(:,3) < yt + 330 & bx(:,4) > yt;
+        if ~any(hit); break; end
+        yt = min(bx(hit,3)) - 340;
+    end
+    bx(end+1, :) = [xb yt yt + 330]; %#ok<AGROW>
+    if lf
         text(ax, C(r,1) - 90, yt, D.nameEn{r}, 'FontName', st.font, 'FontWeight', 'bold', 'FontSize', st.fsS, ...
              'Color', st.ink, 'HorizontalAlignment', 'right', 'VerticalAlignment', 'bottom');
     else
@@ -62,7 +71,7 @@ mb = min(cellfun(@(v) min(v(:,2)), cellfun(@(q) T(q), allR, 'UniformOutput', fal
 cy = mb - 900 + R;
 a0 = 238;  span = 64;  a1 = a0 + span*arcShare(1);
 segA = {[a0 a1], [a1 + 0.5, a0 + span]};  cA = {st.org, st.blue};
-txt = {sprintf('Away from farms %.0f%%', 100*arcShare(1)), sprintf('Within farms %.0f%%', 100*arcShare(2))};
+txt = {sprintf('Away from crop belts %.0f%%', 100*arcShare(1)), sprintf('Within crop belts %.0f%%', 100*arcShare(2))};
 for q = 1:2
     th = linspace(segA{q}(1), segA{q}(2), 60)*pi/180;
     xo = cx + R*cos(th);  yo = cy + R*sin(th);  xi = cx + (R - 300)*cos(th);  yi = cy + (R - 300)*sin(th);

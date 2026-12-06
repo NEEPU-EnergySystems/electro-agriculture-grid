@@ -70,13 +70,15 @@ if ~isempty(kF) && ~isempty(kG) && ~isempty(kP)
     ic = cn == 1 & base0 > 1;
     nat = @(s) 100*mean(s.retR(ic,:), 1, 'omitnan');
     cv(1).thin = cell2mat(cellfun(nat, Sm(kG)', 'UniformOutput', false));  cv(1).color = st.navy;  cv(1).name = 'Gradual transfer';
-    cv(2).thin = cell2mat(cellfun(nat, Sm(kP)', 'UniformOutput', false));  cv(2).color = st.org;   cv(2).name = 'Pulse–retreat';
+    cv(2).thin = cell2mat(cellfun(nat, Sm(kP)', 'UniformOutput', false));  cv(2).color = st.org;   cv(2).name = 'Surge and retreat';
     mz = max(1, ceil(max(abs(Z(:)))));
     lo = floor(min([cv(1).thin(:); cv(2).thin(:)])/5)*5;  hi = ceil(max([cv(1).thin(:); cv(2).thin(:)])/5)*5;
-    ap_p_heatcurves(f, [0.19 0.64 0.36 0.30], 'a', yrs, Z, D.nameEn(rows), st.cmDiv, [-mz mz], ...
-        'Pulse–retreat minus gradual (%)', cv, [lo max(hi, lo + 5)], 'Retained processing, China (%)', '');
+    ap_p_heatcurves(f, [0.19 0.62 0.36 0.29], 'a', yrs, Z, D.nameEn(rows), st.cmDiv, [-mz mz], ...
+        'Surge-and-retreat minus gradual (%)', cv, [lo max(hi, lo + 5)], 'Retained processing, China (%)', '');
     if ~isempty(GSA)
-        ax = ap_pax(f, [0.80 0.64 0.18 0.30], 'b');
+        ax = ap_pax(f, [0.80 0.62 0.18 0.29], '');
+        annotation(f, 'textbox', [0.745 0.925 0.03 0.03], 'String', 'b', 'FontName', st.font, 'FontWeight', 'bold', ...
+            'FontSize', 16, 'EdgeColor', 'none', 'VerticalAlignment', 'bottom', 'HorizontalAlignment', 'left', 'Margin', 0);
         jt = size(GSA.X,2);  je = find(strcmp(GSA.par(:,1), 'grid__eventCFscale'));
         x = GSA.X(:,jt);  y = GSA.X(:,je);  id = cellfun(@(s) ap_reg_idx(st, s), GSA.regime);
         ap_regime_field(ax, x, y, id, st);
@@ -84,17 +86,17 @@ if ~isempty(kF) && ~isempty(kG) && ~isempty(kP)
             m = id == q;
             scatter(ax, x(m), y(m), 6, st.regCol(q,:), 'filled', 'MarkerEdgeColor', 'w', 'LineWidth', 0.2);
         end
-        axis(ax, 'tight');  xlabel(ax, 'Artificial share');  ylabel(ax, 'Winter wind and solar');
+        axis(ax, 'tight');  xlabel(ax, 'Electro-agriculture share');  ylabel(ax, 'Winter wind–solar availability');
     end
     [rgb, alp, nE] = ap_regime_rgb(st, D, Sm(kF), X, j40);
-    ax = ap_pax(f, [0.00 0.30 1.00 0.27], 'c', false);
-    ap_map(ax, G, D, nan(D.R,1), st.seq, [0 1], struct('rgb', rgb, 'alpha', alp, 'label', false, 'noCb', true, 'room', 900));
-    ap_key(ax, G, st, st.regName, st.regCol, '');
+    ax = ap_pax(f, [0.00 0.28 1.00 0.27], 'c', false);
+    ap_map(ax, G, D, nan(D.R,1), st.seq, [0 1], struct('rgb', rgb, 'alpha', alp, 'label', false, 'noCb', true, 'room', 1000));
+    ap_key(ax, G, st, st.regName([1 4 3 2]), st.regCol([1 4 3 2],:), '');
     Xp = RES{kP};  base = Xp.procActive(:,1);
     v = (Xp.procActive(:,end) + Xp.procIdle(:,end))./max(base, 1e-9) - 1;  v(base < 1) = NaN;
     m = max(0.2, ap_ceil(max(abs(v), [], 'omitnan')));
-    ax = ap_pax(f, [0.00 0.000 1.00 0.28], 'd', false);
-    ap_map(ax, G, D, v, st.divBG, [-m m], struct('label', false, 'cbLabel', 'Retained wet-milling vs 2026'));
+    ax = ap_pax(f, [0.00 0.000 1.00 0.27], 'd', false);
+    ap_map(ax, G, D, v, st.divBG, [-m m], struct('label', false, 'cbLabel', 'Retained processing vs 2026'));
     figs{end+1} = {f, 'Fig5_history_asymmetry'};
 end
 catch err
@@ -129,7 +131,7 @@ if ~isempty(kF)
     if ~isempty(gp)
         xr = [0 ap_ceil(prctile_safe([xw; xs], 99))];  yr = [0 100];  md = median([xw; xs]);
         ap_p_joint(f, [0.09 0.07 0.33 0.27], 'c', gp, xr, yr, 'Firm-capacity duty (% of peak)', ...
-                   'Gap filled by synthesis (%)', [], '', '');
+                   'Crop shortfall closed (%)', [], '', '');
     end
     Xp = [];  gq = [];
     for e = 1:numel(M)
@@ -143,8 +145,8 @@ if ~isempty(kF)
         end
     end
     if size(Xp,1) > 10
-        ap_p_pairmat(f, [0.64 0.10 0.34 0.25], 'd', Xp, {'Synthesis capacity','Firm duty', ...
-            'Retained milling','Maize price','Irrigation cut','Drought','Support'}, gq, {'Normal year','Drought year'});
+        ap_p_pairmat(f, [0.64 0.10 0.34 0.25], 'd', Xp, {'Capacity','Firm duty', ...
+            'Retained processing','Maize price','Irrigation cut','Drought','Support'}, gq, {'Normal year','Drought year'});
     end
     figs{end+1} = {f, 'Fig4_events_resources'};
 end
@@ -221,7 +223,7 @@ end
 if ~isempty(ABL)
     [Mn, Th, names] = ap_ablation_scores(ABL, D);
     ap_p_parcoord(f, [0.08 0.12 0.88 0.32], 'b', Mn, Th, names, ...
-        {'Total cost','Firm capacity','Synthesis cover','Processing retention','Self-sufficiency','Water curtailment','Shortfall'}, ...
+        {'Total cost','Firm capacity','Shortfall closed','Processing retention','Self-sufficiency','Water curtailment','Shortfall'}, ...
         1, '');
 end
 figs{end+1} = {f, 'FigS1_algorithms'};
@@ -239,7 +241,7 @@ if ~isempty(GSA)
     [q10, q90, mid, q50] = ap_binq(x, y, linspace(xr(1), xr(2), 12));
     plot(ax, mid, q50, '-', 'Color', st.org, 'LineWidth', 1.8);
     plot(ax, mid, q10, '--', 'Color', st.navy, 'LineWidth', 1.0);  plot(ax, mid, q90, '--', 'Color', st.navy, 'LineWidth', 1.0);
-    xlim(ax, xr);  ylim(ax, yr);  xlabel(ax, 'Artificial share in 2050');  ylabel(ax, 'Local firm duty (% of peak)');
+    xlim(ax, xr);  ylim(ax, yr);  xlabel(ax, 'Electro-agriculture share in 2050');  ylabel(ax, 'Local firm duty (% of peak)');
     cb = colorbar(ax, 'eastoutside');  cb.Label.String = 'Scenarios (log_{10})';  cb.FontName = st.font;  cb.FontSize = st.fsS;
     ax.Position = [0.09 0.58 0.25 0.36];  cb.Position = [0.35 0.58 0.008 0.36];
     S = GSA.SRC;  pn = ap_par_en(GSA.par(:,1));
@@ -272,7 +274,7 @@ if ~isempty(T4)
     [Mn, Th, names] = ap_fourstate_scores(T4);
     Mn(:,3) = [];  Th = cellfun(@(z) z(:, [1 2 4:end]), Th, 'UniformOutput', false);
     ap_p_parcoord(f, [0.08 0.11 0.88 0.27], 'c', Mn, Th, names, ...
-        {'Firm capacity','Duty from artificial','Power backup','Shortfall covered','Baseline firm'}, ...
+        {'Firm capacity','Duty from electro-agriculture','Power backup','Shortfall covered','Baseline firm'}, ...
         4, '');
 end
 figs{end+1} = {f, 'FigS2_robustness_states'};
@@ -417,14 +419,15 @@ end
 image(ax, gx, gy, img);  set(ax, 'YDir', 'normal');
 end
 
-function ap_key(ax, G, st, names, cols, note)   %#ok<INUSD>
-%AP_KEY Category key in one row under a map
-x0 = G.bbox(1) + 150;  y0 = G.bbox(3) - 60 - 450;
+function ap_key(ax, G, st, names, cols, note) %#ok<INUSD>
+%AP_KEY Category key under a map, two rows by two columns
+x0 = G.bbox(1) + 150;  yr = G.bbox(3) - 60 - [330 720];
+w1 = 330 + 130*max(cellfun(@numel, names(1:2:end))) + 400;     % start of the second column
 for q = 1:numel(names)
-    patch(ax, x0 + [0 240 240 0], y0 + [-120 -120 120 120], cols(q,:), 'EdgeColor', 'none');
-    text(ax, x0 + 330, y0, names{q}, 'FontName', st.font, 'FontWeight', 'bold', 'FontSize', st.fsS, 'Color', st.ink, ...
+    x = x0 + mod(q - 1, 2)*w1;  y = yr(floor((q - 1)/2) + 1);
+    patch(ax, x + [0 240 240 0], y + [-120 -120 120 120], cols(q,:), 'EdgeColor', 'none');
+    text(ax, x + 330, y, names{q}, 'FontName', st.font, 'FontWeight', 'bold', 'FontSize', st.fsS, 'Color', st.ink, ...
          'VerticalAlignment', 'middle');
-    x0 = x0 + 330 + 150*numel(names{q}) + 500;
 end
 end
 
@@ -451,13 +454,13 @@ M = containers.Map( ...
   'clim__droughtAmp','risk__delayProb','risk__outMean','price__tightK','trans__interZone','grid__fcBias', ...
   'art__herd','proc__peerW','beh__herdMult','beh__riskMult','beh__storeK','target'}, ...
  {'Methanol-to-starch yield','Enzymatic minimum load','Methanol buffer','Enzymatic learning rate', ...
-  'Flue-gas CO_2 price','Dedicated renewables','Winter wind and solar','Storage per renewables', ...
-  'Shareable backup','Mill idling rate','Mill dismantling time','Mill rebuilding lag', ...
-  'Planting adjustment speed','Demand growth','Summer wind and solar','Hydropower drought sensitivity', ...
+  'Flue-gas CO_2 price','Dedicated renewables','Winter wind–solar availability','Storage per renewables', ...
+  'Shareable backup','Processing idling rate','Processing dismantling time','Processing rebuilding lag', ...
+  'Planting adjustment speed','Demand growth','Summer wind–solar availability','Hydropower drought sensitivity', ...
   'Water allocation cap','Drought amplification','Scale-up delay','Unplanned outage', ...
   'Scarcity price pass-through','Inter-zone support','Grid planning extrapolation', ...
-  'Investment herding','Mill peer-following','Planting herding','Farmer risk aversion','Grain hoarding', ...
-  'Artificial share in 2050'});
+  'Investment herding','Processing peer-following','Planting herding','Farmer risk aversion','Grain hoarding', ...
+  'Electro-agriculture share in 2050'});
 L = cell(numel(keys),1);
 for i = 1:numel(keys)
     if isKey(M, keys{i}); L{i} = M(keys{i}); else; L{i} = strrep(keys{i}, '__', '.'); end
@@ -468,8 +471,8 @@ function L = ap_scen_en(names)
 M = containers.Map( ...
  {'S00','S01','S02','S03','S04','S05','S06','S07','S08','S09','S10','S11','S12','S13','S14','S15','S16','S17', ...
   'S18','S19','S20','S21','S22','S23','S24','S25','S26'}, ...
- {'No artificial synthesis','Gradual','Fast','Pulse–retreat','Gradual, unprotected','Fast, unprotected', ...
-  'Farm siting','Remote siting','Retention support','Market-driven','Rapid grid transition','Severe cold spell', ...
+ {'No electro-agriculture','Gradual','Rapid','Surge and retreat','Gradual, unprotected','Rapid, unprotected', ...
+  'Crop-belt siting','Remote siting','Retention support','Market-driven','Rapid grid transition','Severe cold spell', ...
   'High demand','Import restriction','High carbon price','Optimistic technology','Conservative technology', ...
   'High share','Strong warming','Historical climate','Rational planting','No policy response','No technology risk', ...
   'Severe summer event','Tight water cap','Demand-centre siting','High energy prices'});

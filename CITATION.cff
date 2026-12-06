@@ -2,8 +2,11 @@ cff-version: 1.2.0
 message: "Please cite this software version and the accompanying article when using the model code."
 type: software
 title: 'Model code for "Photosynthetic and electro-agriculture bridge food security and grid evolution"'
-version: 1.0.0
-doi: "10.5281/zenodo.24854145"
+version: 1.0.1
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24854144"
+    description: "Zenodo concept DOI for all software versions"
 license: MIT
 authors:
   - family-names: Liu
@@ -12,6 +15,9 @@ authors:
   - family-names: Sun
     given-names: Guojian
     affiliation: "Jiangxi University of Finance and Economics"
+  - family-names: Chen
+    given-names: Bairu
+    affiliation: "POWERCHINA Guiyang Engineering Corporation Limited; Ocean College, Zhejiang University"
   - family-names: Sun
     given-names: Peng
     affiliation: "Northeast Electric Power University"
