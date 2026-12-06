@@ -36,8 +36,9 @@ fE = fullfile(C.outDir, 'event_durations.csv');
 if exist(fE, 'file')
     E = readtable(fE, 'TextType', 'string');
     E = E(abs(E.threshold - 0.5) < 1e-9, :);
+    eventIndex = ap_region_indices(D, E.region);
     for r = 1:D.R
-        k = find(E.region == string(D.name{r}) | E.region == string(D.nameEn{r}), 1);
+        k = find(eventIndex == r, 1);
         if ~isempty(k); evD(r) = E.maxDurMedian(k); end
     end
 else

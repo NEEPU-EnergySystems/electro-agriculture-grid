@@ -15,8 +15,9 @@ cls = [0 0.5; 0.5 0.75; 0.75 1; 1 Inf];  cCls = [0.937 0.937 0.910; 0.800 0.871 
 clsLab = {'< 0.5', '0.5–0.75', '0.75–1', '\geq 1'};  used = false(1, 4);
 if exist(fE, 'file')
     E = readtable(fE, 'TextType', 'string');  E = E(abs(E.threshold - 0.5) < 1e-9, :);
+    eventIndex = ap_region_indices(D, E.region);
     for r = 1:D.R
-        k = find(E.region == string(D.name{r}) | E.region == string(D.nameEn{r}), 1);
+        k = find(eventIndex == r, 1);
         if isempty(k); continue; end
         ratio(r) = E.maxDurMax(k)/Tc(D.country(r));
         q = find(ratio(r) >= cls(:,1) & ratio(r) < cls(:,2), 1);  rgb(r,:) = cCls(q,:);  used(q) = true;
@@ -25,8 +26,9 @@ end
 b = DU(strcmp(DU.variant, 'base') & DU.days == 14, :);
 v1 = zeros(D.R, 1);  v2 = zeros(D.R, 1);
 nW = numel(unique(b.window));  mem = zeros(D.R, nW);
-for r = unique(b.region)'
-    k = find(strcmp(D.name, r{1}), 1);  z = sortrows(b(strcmp(b.region, r{1}), :), 'window');
+regionIndex = ap_region_indices(D, b.region);
+for k = unique(regionIndex(regionIndex > 0))'
+    z = sortrows(b(regionIndex == k, :), 'window');
     pk = max(median(z.F0), 1);
     v1(k) = median(z.inc)/pk;  v2(k) = median(z.bare)/pk;  mem(k, 1:height(z)) = z.inc'/pk;
 end

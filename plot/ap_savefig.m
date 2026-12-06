@@ -25,7 +25,8 @@ end
 function ap_pad(f, pad)
 %AP_PAD Enlarge the canvas by pad (cm) on every side and shift all axes, colorbars, legends and annotations
 h = [findall(f, 'Type', 'axes'); findall(f, 'Type', 'colorbar'); findall(f, 'Type', 'legend'); ...
-     findall(f, 'Type', 'textboxshape'); findall(f, 'Type', 'lineshape'); findall(f, 'Type', 'arrowshape')];
+     findall(f, 'Type', 'textboxshape'); findall(f, 'Type', 'ellipseshape'); ...
+     findall(f, 'Type', 'lineshape'); findall(f, 'Type', 'arrowshape')];
 P = cell(numel(h), 1);  U = cell(numel(h), 1);
 for i = 1:numel(h)
     U{i} = h(i).Units;  h(i).Units = 'centimeters';  P{i} = h(i).Position;
